@@ -1,0 +1,2244 @@
+{
+  "name": "The City",
+  "segments": [
+    {
+      "curve": 24.810546875,
+      "elevation": 23.779296875
+    },
+    {
+      "curve": 23.779296875,
+      "elevation": 23.779296875
+    },
+    {
+      "curve": 23.779296875,
+      "elevation": 22.779296875
+    },
+    {
+      "curve": 22.779296875,
+      "elevation": 22.748046875
+    },
+    {
+      "curve": 22.748046875,
+      "elevation": 21.748046875
+    },
+    {
+      "curve": 21.748046875,
+      "elevation": 21.748046875
+    },
+    {
+      "curve": 21.748046875,
+      "elevation": 21.748046875
+    },
+    {
+      "curve": 20.716796875,
+      "elevation": 20.716796875
+    },
+    {
+      "curve": 20.5634765625,
+      "elevation": 22.08203125
+    },
+    {
+      "curve": 0.03125,
+      "elevation": 0
+    },
+    {
+      "curve": 0.001953125,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 0
+    },
+    {
+      "curve": 0.0009765625,
+      "elevation": 0
+    },
+    {
+      "curve": 0.0009765625,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 0
+    },
+    {
+      "curve": 16.33203125,
+      "elevation": 20.06640625
+    },
+    {
+      "curve": 0.01171875,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 15.6484375
+    },
+    {
+      "curve": 17.7119140625,
+      "elevation": 13.6162109375
+    },
+    {
+      "curve": 16.6806640625,
+      "elevation": 21.642578125
+    },
+    {
+      "curve": 18.58203125,
+      "elevation": 17.423828125
+    },
+    {
+      "curve": 15.55078125,
+      "elevation": 17.423828125
+    },
+    {
+      "curve": 5.1669921875,
+      "elevation": 19.35546875
+    },
+    {
+      "curve": 12.224609375,
+      "elevation": 15.3203125
+    },
+    {
+      "curve": 19.255859375,
+      "elevation": 21.412109375
+    },
+    {
+      "curve": 21.7392578125,
+      "elevation": 16.6435546875
+    },
+    {
+      "curve": 12.2978515625,
+      "elevation": 11.4169921875
+    },
+    {
+      "curve": 22.7431640625,
+      "elevation": 7.2568359375
+    },
+    {
+      "curve": 24.80859375,
+      "elevation": 15.44921875
+    },
+    {
+      "curve": 20.5126953125,
+      "elevation": 2.0634765625
+    },
+    {
+      "curve": 14.4169921875,
+      "elevation": 11.3193359375
+    },
+    {
+      "curve": 24.8349609375,
+      "elevation": 22.7392578125
+    },
+    {
+      "curve": 20.5634765625,
+      "elevation": 22.08203125
+    },
+    {
+      "curve": 0.03125,
+      "elevation": 0
+    },
+    {
+      "curve": 0.001953125,
+      "elevation": 0
+    },
+    {
+      "curve": 0.21875,
+      "elevation": 0
+    },
+    {
+      "curve": 0.0009765625,
+      "elevation": 0
+    },
+    {
+      "curve": 0.0009765625,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 0
+    },
+    {
+      "curve": 0,
+      "elevation": 0
+    },
+    {
+      "curve": 16.33203125,
+      "elevation": 20.06640625
+    },
+    {
+      "curve": 0.01171875,
+      "elevation": 0
+    }
+  ],
+  "objects": [
+    {
+      "spriteId": 3,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 70,
+      "xOffset": 0,
+      "distance": -522133280
+    },
+    {
+      "spriteId": 4626,
+      "xOffset": 4626,
+      "distance": 49344
+    },
+    {
+      "spriteId": 135,
+      "xOffset": 0,
+      "distance": 135
+    },
+    {
+      "spriteId": 56,
+      "xOffset": 0,
+      "distance": 2
+    },
+    {
+      "spriteId": 135,
+      "xOffset": 0,
+      "distance": 135
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 514,
+      "distance": 0
+    },
+    {
+      "spriteId": 56,
+      "xOffset": 0,
+      "distance": 5
+    },
+    {
+      "spriteId": 3546,
+      "xOffset": 20,
+      "distance": -1941307109
+    },
+    {
+      "spriteId": 530,
+      "xOffset": 0,
+      "distance": -1203093484
+    },
+    {
+      "spriteId": 3556,
+      "xOffset": 0,
+      "distance": -2093350892
+    },
+    {
+      "spriteId": 530,
+      "xOffset": 0,
+      "distance": 1381188931
+    },
+    {
+      "spriteId": 32,
+      "xOffset": 0,
+      "distance": 1
+    },
+    {
+      "spriteId": 135,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 89,
+      "xOffset": 0,
+      "distance": 95
+    },
+    {
+      "spriteId": 1024,
+      "xOffset": 0,
+      "distance": 1380996168
+    },
+    {
+      "spriteId": 1476,
+      "xOffset": 0,
+      "distance": 730
+    },
+    {
+      "spriteId": 775,
+      "xOffset": 2825,
+      "distance": 504042507
+    },
+    {
+      "spriteId": 2297,
+      "xOffset": 2809,
+      "distance": 452988414
+    },
+    {
+      "spriteId": 3566,
+      "xOffset": 7407,
+      "distance": 938617584
+    },
+    {
+      "spriteId": 3089,
+      "xOffset": 4368,
+      "distance": 453973775
+    },
+    {
+      "spriteId": 1280,
+      "xOffset": -1025,
+      "distance": -469831169
+    },
+    {
+      "spriteId": 1011,
+      "xOffset": 3060,
+      "distance": 335090677
+    },
+    {
+      "spriteId": 3088,
+      "xOffset": 2065,
+      "distance": -15465454
+    },
+    {
+      "spriteId": 3348,
+      "xOffset": 5140,
+      "distance": 538188564
+    },
+    {
+      "spriteId": 4587,
+      "xOffset": 4588,
+      "distance": 569119980
+    },
+    {
+      "spriteId": 3590,
+      "xOffset": 3590,
+      "distance": 436145919
+    },
+    {
+      "spriteId": 4600,
+      "xOffset": 2809,
+      "distance": -67435526
+    },
+    {
+      "spriteId": 782,
+      "xOffset": 2830,
+      "distance": 588125709
+    },
+    {
+      "spriteId": 4103,
+      "xOffset": 4361,
+      "distance": 503976970
+    },
+    {
+      "spriteId": 3837,
+      "xOffset": 3324,
+      "distance": 184224763
+    },
+    {
+      "spriteId": 2554,
+      "xOffset": 2298,
+      "distance": 150538489
+    },
+    {
+      "spriteId": 2296,
+      "xOffset": 2552,
+      "distance": 200805112
+    },
+    {
+      "spriteId": 3576,
+      "xOffset": 4088,
+      "distance": 385356536
+    },
+    {
+      "spriteId": 4107,
+      "xOffset": 1293,
+      "distance": -284231155
+    },
+    {
+      "spriteId": 4622,
+      "xOffset": 6158,
+      "distance": 554507277
+    },
+    {
+      "spriteId": 2293,
+      "xOffset": 1526,
+      "distance": -523785
+    },
+    {
+      "spriteId": 2543,
+      "xOffset": 3055,
+      "distance": 284233457
+    },
+    {
+      "spriteId": 4850,
+      "xOffset": 5362,
+      "distance": 402659061
+    },
+    {
+      "spriteId": 525,
+      "xOffset": -756,
+      "distance": -217581558
+    },
+    {
+      "spriteId": 519,
+      "xOffset": 518,
+      "distance": 33882629
+    },
+    {
+      "spriteId": 516,
+      "xOffset": 259,
+      "distance": -16646141
+    },
+    {
+      "spriteId": 698,
+      "xOffset": 0,
+      "distance": 730
+    },
+    {
+      "spriteId": 4238,
+      "xOffset": -32570,
+      "distance": -1866067825
+    },
+    {
+      "spriteId": 4239,
+      "xOffset": 196,
+      "distance": 281616519
+    },
+    {
+      "spriteId": 4239,
+      "xOffset": -32570,
+      "distance": -1866063744
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 1355358340
+    },
+    {
+      "spriteId": 4255,
+      "xOffset": -28474,
+      "distance": 1354834056
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": -1865473914
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 12722331
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 207,
+      "distance": 20909996
+    },
+    {
+      "spriteId": 656,
+      "xOffset": 207,
+      "distance": 13308038
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 1354768525
+    },
+    {
+      "spriteId": 132,
+      "xOffset": 20683,
+      "distance": 4194220
+    },
+    {
+      "spriteId": 4238,
+      "xOffset": -32768,
+      "distance": -1879039871
+    },
+    {
+      "spriteId": 4239,
+      "xOffset": -28672,
+      "distance": 270472
+    },
+    {
+      "spriteId": 4239,
+      "xOffset": 4302,
+      "distance": 268443779
+    },
+    {
+      "spriteId": 140,
+      "xOffset": 207,
+      "distance": 268509336
+    },
+    {
+      "spriteId": 4237,
+      "xOffset": -32768,
+      "distance": -1879039872
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 204928
+    },
+    {
+      "spriteId": 4238,
+      "xOffset": -32768,
+      "distance": 4194220
+    },
+    {
+      "spriteId": 4237,
+      "xOffset": -32570,
+      "distance": -1866063744
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 12738672
+    },
+    {
+      "spriteId": 112,
+      "xOffset": 207,
+      "distance": 1354965160
+    },
+    {
+      "spriteId": 336,
+      "xOffset": 0,
+      "distance": 26
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 0,
+      "distance": 170
+    },
+    {
+      "spriteId": 102,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 0,
+      "distance": 57
+    },
+    {
+      "spriteId": 47,
+      "xOffset": 0,
+      "distance": 258
+    },
+    {
+      "spriteId": 57,
+      "xOffset": 0,
+      "distance": 47
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 0,
+      "distance": 103
+    },
+    {
+      "spriteId": 118,
+      "xOffset": 0,
+      "distance": 257
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 0,
+      "distance": 120
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 102
+    },
+    {
+      "spriteId": 191,
+      "xOffset": 0,
+      "distance": 1
+    },
+    {
+      "spriteId": 145,
+      "xOffset": 0,
+      "distance": 192
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 0,
+      "distance": 103
+    },
+    {
+      "spriteId": 263,
+      "xOffset": 0,
+      "distance": 513
+    },
+    {
+      "spriteId": 165,
+      "xOffset": 0,
+      "distance": 264
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 0,
+      "distance": 144
+    },
+    {
+      "spriteId": 335,
+      "xOffset": 0,
+      "distance": 257
+    },
+    {
+      "spriteId": 113,
+      "xOffset": 0,
+      "distance": 345
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 145
+    },
+    {
+      "spriteId": 411,
+      "xOffset": 0,
+      "distance": 1
+    },
+    {
+      "spriteId": 127,
+      "xOffset": 0,
+      "distance": 430
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 0,
+      "distance": 113
+    },
+    {
+      "spriteId": 493,
+      "xOffset": 0,
+      "distance": 257
+    },
+    {
+      "spriteId": 128,
+      "xOffset": 0,
+      "distance": 502
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 0,
+      "distance": 165
+    },
+    {
+      "spriteId": 573,
+      "xOffset": 0,
+      "distance": 513
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 0,
+      "distance": 584
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 127
+    },
+    {
+      "spriteId": 645,
+      "xOffset": 0,
+      "distance": 258
+    },
+    {
+      "spriteId": 128,
+      "xOffset": 0,
+      "distance": 645
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 716,
+      "xOffset": 0,
+      "distance": 257
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 729
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 0,
+      "distance": 170
+    },
+    {
+      "spriteId": 729,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 0,
+      "distance": 729
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 729,
+      "xOffset": 0,
+      "distance": 258
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 1380076612
+    },
+    {
+      "spriteId": 1476,
+      "xOffset": 0,
+      "distance": 730
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 513,
+      "distance": 33620481
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 512,
+      "distance": 16777984
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 513,
+      "distance": 50332161
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 771,
+      "distance": 50528769
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 769,
+      "distance": 50462723
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 259,
+      "distance": 197376
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 771,
+      "distance": 50528514
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 2,
+      "distance": 196610
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 515,
+      "distance": 50528770
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 256,
+      "distance": 33554944
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 512,
+      "distance": 33620481
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 770,
+      "distance": 50364675
+    },
+    {
+      "spriteId": 897,
+      "xOffset": 641,
+      "distance": 58720771
+    },
+    {
+      "spriteId": 384,
+      "xOffset": 515,
+      "distance": 58720897
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 1,
+      "distance": -2147286271
+    },
+    {
+      "spriteId": 770,
+      "xOffset": -32510,
+      "distance": 50429955
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 3,
+      "distance": 16908290
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 128,
+      "distance": 58785795
+    },
+    {
+      "spriteId": 384,
+      "xOffset": 384,
+      "distance": 16974208
+    },
+    {
+      "spriteId": 385,
+      "xOffset": 385,
+      "distance": 771
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 515,
+      "distance": 50397697
+    },
+    {
+      "spriteId": 259,
+      "xOffset": 768,
+      "distance": 50463235
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 3,
+      "distance": -2130640895
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 2,
+      "distance": 16777216
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 256,
+      "distance": 65537
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 259,
+      "distance": 50397441
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 16960,
+      "distance": 1111507520
+    },
+    {
+      "spriteId": 323,
+      "xOffset": 322,
+      "distance": 37880642
+    },
+    {
+      "spriteId": 579,
+      "xOffset": 16642,
+      "distance": 1124221186
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 514,
+      "distance": 50528770
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 257,
+      "distance": 50528513
+    },
+    {
+      "spriteId": 832,
+      "xOffset": 16960,
+      "distance": 1107509824
+    },
+    {
+      "spriteId": 832,
+      "xOffset": 16960,
+      "distance": 1073955393
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 2,
+      "distance": 33620737
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 513,
+      "distance": 0
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 512,
+      "distance": 50528770
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 257,
+      "distance": 50528513
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 256,
+      "distance": 16777472
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 515,
+      "distance": 33620481
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 513,
+      "distance": 16909057
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 258,
+      "distance": 33620483
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 513,
+      "distance": 131075
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 770,
+      "distance": 33554947
+    },
+    {
+      "spriteId": 515,
+      "xOffset": 769,
+      "distance": 65537
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 771,
+      "distance": 33554944
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 513,
+      "distance": 66049
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 2,
+      "distance": 50397185
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 257,
+      "distance": 16974082
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 513,
+      "distance": 16974337
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 256,
+      "distance": 33555200
+    },
+    {
+      "spriteId": 515,
+      "xOffset": 258,
+      "distance": 50528514
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 512,
+      "distance": 33554944
+    },
+    {
+      "spriteId": 515,
+      "xOffset": 257,
+      "distance": 16974081
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 2,
+      "distance": 65537
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 258,
+      "distance": 16908546
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 0,
+      "distance": 50397185
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 256,
+      "distance": 768
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 768,
+      "distance": 33751552
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 259,
+      "distance": 16777472
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 513,
+      "distance": 50397697
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 256,
+      "distance": 33751296
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 257,
+      "distance": 16777475
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 771,
+      "distance": 131074
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 768,
+      "distance": 16777472
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 771,
+      "distance": 131074
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 33686272
+    },
+    {
+      "spriteId": 515,
+      "xOffset": 768,
+      "distance": 0
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 515,
+      "distance": 33686018
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 1,
+      "distance": 16843521
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 258,
+      "distance": 197378
+    },
+    {
+      "spriteId": 66,
+      "xOffset": 834,
+      "distance": 1078018051
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 1,
+      "distance": 1090716417
+    },
+    {
+      "spriteId": 322,
+      "xOffset": 322,
+      "distance": 4326210
+    },
+    {
+      "spriteId": 64,
+      "xOffset": 64,
+      "distance": 50331651
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 322,
+      "distance": 54657346
+    },
+    {
+      "spriteId": 578,
+      "xOffset": 515,
+      "distance": 33554944
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 16387,
+      "distance": 1077952576
+    },
+    {
+      "spriteId": 832,
+      "xOffset": 16962,
+      "distance": 1111638594
+    },
+    {
+      "spriteId": 321,
+      "xOffset": 771,
+      "distance": 37880386
+    },
+    {
+      "spriteId": 515,
+      "xOffset": 256,
+      "distance": 16777472
+    },
+    {
+      "spriteId": 771,
+      "xOffset": 514,
+      "distance": 1090650626
+    },
+    {
+      "spriteId": 384,
+      "xOffset": 384,
+      "distance": 25166208
+    },
+    {
+      "spriteId": 387,
+      "xOffset": -31872,
+      "distance": 41943680
+    },
+    {
+      "spriteId": 643,
+      "xOffset": 513,
+      "distance": 33620481
+    },
+    {
+      "spriteId": 642,
+      "xOffset": 642,
+      "distance": -2088631678
+    },
+    {
+      "spriteId": 131,
+      "xOffset": 130,
+      "distance": 42074242
+    },
+    {
+      "spriteId": 130,
+      "xOffset": -31870,
+      "distance": 42074755
+    },
+    {
+      "spriteId": 5,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 344,
+      "xOffset": 0,
+      "distance": -7968
+    },
+    {
+      "spriteId": 4626,
+      "xOffset": 4626,
+      "distance": 49344
+    },
+    {
+      "spriteId": 428,
+      "xOffset": 0,
+      "distance": 429
+    },
+    {
+      "spriteId": 626,
+      "xOffset": 0,
+      "distance": -522152298
+    },
+    {
+      "spriteId": 730,
+      "xOffset": 0,
+      "distance": 730
+    },
+    {
+      "spriteId": 236,
+      "xOffset": 0,
+      "distance": 11
+    },
+    {
+      "spriteId": 118,
+      "xOffset": 0,
+      "distance": 123
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 513,
+      "distance": -13107
+    },
+    {
+      "spriteId": 195,
+      "xOffset": 0,
+      "distance": 33686017
+    },
+    {
+      "spriteId": 259,
+      "xOffset": 0,
+      "distance": 265
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 513,
+      "distance": -10922
+    },
+    {
+      "spriteId": 346,
+      "xOffset": 0,
+      "distance": 33686017
+    },
+    {
+      "spriteId": 425,
+      "xOffset": 0,
+      "distance": 432
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 258,
+      "distance": 0
+    },
+    {
+      "spriteId": 452,
+      "xOffset": 0,
+      "distance": 33620226
+    },
+    {
+      "spriteId": 470,
+      "xOffset": 0,
+      "distance": 480
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 258,
+      "distance": 6553
+    },
+    {
+      "spriteId": 538,
+      "xOffset": 0,
+      "distance": 33620226
+    },
+    {
+      "spriteId": 624,
+      "xOffset": 0,
+      "distance": 630
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 514,
+      "distance": 10922
+    },
+    {
+      "spriteId": 730,
+      "xOffset": 0,
+      "distance": 33620482
+    },
+    {
+      "spriteId": 56,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -30683,
+      "distance": 1543507378
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -28800,
+      "distance": 1543504462
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -26253,
+      "distance": 1543507378
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -32155,
+      "distance": 1543504472
+    },
+    {
+      "spriteId": 21,
+      "xOffset": -27568,
+      "distance": 1543504432
+    },
+    {
+      "spriteId": 149,
+      "xOffset": -24960,
+      "distance": 1543507608
+    },
+    {
+      "spriteId": 23,
+      "xOffset": -22672,
+      "distance": 1543507618
+    },
+    {
+      "spriteId": 148,
+      "xOffset": -27312,
+      "distance": 1543507578
+    },
+    {
+      "spriteId": 16,
+      "xOffset": -28080,
+      "distance": 1543507358
+    },
+    {
+      "spriteId": 22,
+      "xOffset": -32379,
+      "distance": 290
+    },
+    {
+      "spriteId": 145,
+      "xOffset": -30096,
+      "distance": 1543507378
+    },
+    {
+      "spriteId": 22,
+      "xOffset": -29052,
+      "distance": 3506
+    },
+    {
+      "spriteId": 16,
+      "xOffset": -31915,
+      "distance": 1543507368
+    },
+    {
+      "spriteId": 21,
+      "xOffset": -30587,
+      "distance": 310
+    },
+    {
+      "spriteId": 145,
+      "xOffset": -32187,
+      "distance": 1543504472
+    },
+    {
+      "spriteId": 21,
+      "xOffset": -27520,
+      "distance": 3806
+    },
+    {
+      "spriteId": 27,
+      "xOffset": -29094,
+      "distance": 0
+    },
+    {
+      "spriteId": 273,
+      "xOffset": -32688,
+      "distance": 1543507368
+    },
+    {
+      "spriteId": 272,
+      "xOffset": -30907,
+      "distance": 1543507368
+    },
+    {
+      "spriteId": 272,
+      "xOffset": -30875,
+      "distance": 1543507378
+    },
+    {
+      "spriteId": 272,
+      "xOffset": -27552,
+      "distance": 1543507383
+    },
+    {
+      "spriteId": 19,
+      "xOffset": 0,
+      "distance": 730
+    },
+    {
+      "spriteId": 4,
+      "xOffset": 0,
+      "distance": 16777729
+    },
+    {
+      "spriteId": 45,
+      "xOffset": 0,
+      "distance": 49
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 256,
+      "distance": 91
+    },
+    {
+      "spriteId": 95,
+      "xOffset": 0,
+      "distance": 512
+    },
+    {
+      "spriteId": 110,
+      "xOffset": 0,
+      "distance": 114
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 0,
+      "distance": 161
+    },
+    {
+      "spriteId": 165,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 192,
+      "xOffset": 0,
+      "distance": 196
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 0,
+      "distance": 262
+    },
+    {
+      "spriteId": 266,
+      "xOffset": 0,
+      "distance": 16777729
+    },
+    {
+      "spriteId": 290,
+      "xOffset": 0,
+      "distance": 294
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 256,
+      "distance": 340
+    },
+    {
+      "spriteId": 344,
+      "xOffset": 0,
+      "distance": 512
+    },
+    {
+      "spriteId": 370,
+      "xOffset": 0,
+      "distance": 376
+    },
+    {
+      "spriteId": 1024,
+      "xOffset": 256,
+      "distance": 425
+    },
+    {
+      "spriteId": 429,
+      "xOffset": 0,
+      "distance": 31916545
+    },
+    {
+      "spriteId": 445,
+      "xOffset": 0,
+      "distance": 449
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 0,
+      "distance": 474
+    },
+    {
+      "spriteId": 478,
+      "xOffset": 0,
+      "distance": 513
+    },
+    {
+      "spriteId": 499,
+      "xOffset": 0,
+      "distance": 503
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 211,
+      "distance": 533
+    },
+    {
+      "spriteId": 537,
+      "xOffset": 0,
+      "distance": 513
+    },
+    {
+      "spriteId": 561,
+      "xOffset": 0,
+      "distance": 565
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 0,
+      "distance": 591
+    },
+    {
+      "spriteId": 597,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 625,
+      "xOffset": 0,
+      "distance": 629
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 0,
+      "distance": 671
+    },
+    {
+      "spriteId": 675,
+      "xOffset": 0,
+      "distance": 13173249
+    },
+    {
+      "spriteId": 100,
+      "xOffset": 0,
+      "distance": -62586880
+    },
+    {
+      "spriteId": 2797,
+      "xOffset": 3311,
+      "distance": 317919218
+    },
+    {
+      "spriteId": 3828,
+      "xOffset": 2037,
+      "distance": -34209547
+    },
+    {
+      "spriteId": 784,
+      "xOffset": 1295,
+      "distance": 118228494
+    },
+    {
+      "spriteId": 2317,
+      "xOffset": 2829,
+      "distance": 286199310
+    },
+    {
+      "spriteId": 4623,
+      "xOffset": 4623,
+      "distance": 319755023
+    },
+    {
+      "spriteId": 89,
+      "xOffset": 0,
+      "distance": 100
+    },
+    {
+      "spriteId": 135,
+      "xOffset": 205,
+      "distance": 13377670
+    },
+    {
+      "spriteId": 4238,
+      "xOffset": 205,
+      "distance": 281223300
+    },
+    {
+      "spriteId": 132,
+      "xOffset": -32314,
+      "distance": 281223311
+    },
+    {
+      "spriteId": 140,
+      "xOffset": 20685,
+      "distance": 282402961
+    },
+    {
+      "spriteId": 4239,
+      "xOffset": 4294,
+      "distance": 13705352
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 281170065
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 14360728
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 1891631771
+    },
+    {
+      "spriteId": 4012,
+      "xOffset": 319,
+      "distance": 12591240
+    },
+    {
+      "spriteId": 148,
+      "xOffset": -32314,
+      "distance": 281035415
+    },
+    {
+      "spriteId": 8,
+      "xOffset": 0,
+      "distance": 3956228
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 0,
+      "distance": 170
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 22,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 144,
+      "xOffset": 0,
+      "distance": 99
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 0,
+      "distance": 170
+    },
+    {
+      "spriteId": 99,
+      "xOffset": 0,
+      "distance": 258
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 99
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 7,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 16,
+      "xOffset": 0,
+      "distance": 16448
+    },
+    {
+      "spriteId": 16,
+      "xOffset": 0,
+      "distance": 25
+    },
+    {
+      "spriteId": 37,
+      "xOffset": 0,
+      "distance": 16448
+    },
+    {
+      "spriteId": 37,
+      "xOffset": 0,
+      "distance": 50
+    },
+    {
+      "spriteId": 67,
+      "xOffset": 0,
+      "distance": 16448
+    },
+    {
+      "spriteId": 67,
+      "xOffset": 0,
+      "distance": 77
+    },
+    {
+      "spriteId": 100,
+      "xOffset": 0,
+      "distance": 16448
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 100,
+      "xOffset": 0,
+      "distance": -522133280
+    },
+    {
+      "spriteId": 2,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 514,
+      "distance": 0
+    },
+    {
+      "spriteId": 100,
+      "xOffset": 0,
+      "distance": 33686018
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 0,
+      "distance": 100
+    },
+    {
+      "spriteId": 11,
+      "xOffset": 0,
+      "distance": 16777730
+    },
+    {
+      "spriteId": 150,
+      "xOffset": 0,
+      "distance": -65732608
+    },
+    {
+      "spriteId": 4100,
+      "xOffset": 3843,
+      "distance": 234950146
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 256,
+      "distance": -251854338
+    },
+    {
+      "spriteId": 1271,
+      "xOffset": 1783,
+      "distance": 184027384
+    },
+    {
+      "spriteId": 2809,
+      "xOffset": 3322,
+      "distance": 251333882
+    },
+    {
+      "spriteId": 4091,
+      "xOffset": 4348,
+      "distance": 301732348
+    },
+    {
+      "spriteId": 4861,
+      "xOffset": 4605,
+      "distance": 301863421
+    },
+    {
+      "spriteId": 4862,
+      "xOffset": 4862,
+      "distance": 335483903
+    },
+    {
+      "spriteId": 4352,
+      "xOffset": 4096,
+      "distance": 234884608
+    },
+    {
+      "spriteId": 3072,
+      "xOffset": 2561,
+      "distance": 100730625
+    },
+    {
+      "spriteId": 1282,
+      "xOffset": -1278,
+      "distance": -133957118
+    },
+    {
+      "spriteId": 1537,
+      "xOffset": 1792,
+      "distance": 167512062
+    },
+    {
+      "spriteId": 2555,
+      "xOffset": 2297,
+      "distance": 83298296
+    },
+    {
+      "spriteId": 246,
+      "xOffset": -779,
+      "distance": -101384971
+    },
+    {
+      "spriteId": 1273,
+      "xOffset": 1273,
+      "distance": 83625468
+    },
+    {
+      "spriteId": 1019,
+      "xOffset": 507,
+      "distance": -392965
+    },
+    {
+      "spriteId": 572,
+      "xOffset": 0,
+      "distance": 138
+    },
+    {
+      "spriteId": 150,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 169,
+      "xOffset": 207,
+      "distance": 20909996
+    },
+    {
+      "spriteId": 10,
+      "xOffset": 0,
+      "distance": 3956228
+    },
+    {
+      "spriteId": 170,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 33
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 0,
+      "distance": 110
+    },
+    {
+      "spriteId": 34,
+      "xOffset": 0,
+      "distance": 258
+    },
+    {
+      "spriteId": 52,
+      "xOffset": 0,
+      "distance": 105
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 0,
+      "distance": 111
+    },
+    {
+      "spriteId": 106,
+      "xOffset": 0,
+      "distance": 2
+    },
+    {
+      "spriteId": 105,
+      "xOffset": 0,
+      "distance": 149
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 0,
+      "distance": 170
+    },
+    {
+      "spriteId": 149,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 110,
+      "xOffset": 0,
+      "distance": 149
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 0,
+      "distance": 111
+    },
+    {
+      "spriteId": 150,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 257,
+      "xOffset": 257,
+      "distance": 33554688
+    },
+    {
+      "spriteId": 512,
+      "xOffset": 512,
+      "distance": 66304
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 769,
+      "distance": 16777475
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 259,
+      "distance": 131842
+    },
+    {
+      "spriteId": 3,
+      "xOffset": 768,
+      "distance": 16777472
+    },
+    {
+      "spriteId": 259,
+      "xOffset": 2,
+      "distance": 50528258
+    },
+    {
+      "spriteId": 256,
+      "xOffset": 512,
+      "distance": 33554944
+    },
+    {
+      "spriteId": 768,
+      "xOffset": 3,
+      "distance": 65537
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 515,
+      "distance": 33686018
+    },
+    {
+      "spriteId": 770,
+      "xOffset": 514,
+      "distance": 33620483
+    },
+    {
+      "spriteId": 769,
+      "xOffset": 257,
+      "distance": 16908547
+    },
+    {
+      "spriteId": 258,
+      "xOffset": 770,
+      "distance": 33751554
+    },
+    {
+      "spriteId": 642,
+      "xOffset": 898,
+      "distance": 25297282
+    },
+    {
+      "spriteId": 259,
+      "xOffset": 385,
+      "distance": 42009217
+    },
+    {
+      "spriteId": 641,
+      "xOffset": 641,
+      "distance": -2138931070
+    },
+    {
+      "spriteId": 897,
+      "xOffset": 129,
+      "distance": 58851331
+    },
+    {
+      "spriteId": 642,
+      "xOffset": 642,
+      "distance": 197506
+    },
+    {
+      "spriteId": 128,
+      "xOffset": -31872,
+      "distance": 25166208
+    },
+    {
+      "spriteId": 385,
+      "xOffset": 385,
+      "distance": 8454529
+    },
+    {
+      "spriteId": 160,
+      "xOffset": 0,
+      "distance": 4
+    },
+    {
+      "spriteId": 1,
+      "xOffset": 0,
+      "distance": -522126598
+    },
+    {
+      "spriteId": 78,
+      "xOffset": 0,
+      "distance": 85
+    },
+    {
+      "spriteId": 103,
+      "xOffset": 0,
+      "distance": -522185528
+    },
+    {
+      "spriteId": 150,
+      "xOffset": 0,
+      "distance": 150
+    },
+    {
+      "spriteId": 116,
+      "xOffset": 0,
+      "distance": 5
+    },
+    {
+      "spriteId": 50,
+      "xOffset": 0,
+      "distance": 60
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 258,
+      "distance": 0
+    },
+    {
+      "spriteId": 85,
+      "xOffset": 0,
+      "distance": 33685762
+    },
+    {
+      "spriteId": 110,
+      "xOffset": 0,
+      "distance": 120
+    },
+    {
+      "spriteId": 514,
+      "xOffset": 770,
+      "distance": 0
+    },
+    {
+      "spriteId": 150,
+      "xOffset": 0,
+      "distance": 50463490
+    },
+    {
+      "spriteId": 12,
+      "xOffset": 0,
+      "distance": 0
+    },
+    {
+      "spriteId": 280,
+      "xOffset": -32710,
+      "distance": 0
+    },
+    {
+      "spriteId": 26,
+      "xOffset": -31360,
+      "distance": 11888
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -31901,
+      "distance": 1543512644
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -29627,
+      "distance": 1543515570
+    },
+    {
+      "spriteId": 20,
+      "xOffset": -28800,
+      "distance": 1543504462
+    },
+    {
+      "spriteId": 27,
+      "xOffset": -30886,
+      "distance": 0
+    },
+    {
+      "spriteId": 5,
+      "xOffset": 0,
+      "distance": 150
+    },
+    {
+      "spriteId": 4,
+      "xOffset": 0,
+      "distance": 21037569
+    },
+    {
+      "spriteId": 5,
+      "xOffset": 0,
+      "distance": 6
+    },
+    {
+      "spriteId": 518,
+      "xOffset": 0,
+      "distance": 55
+    },
+    {
+      "spriteId": 59,
+      "xOffset": 0,
+      "distance": 512
+    },
+    {
+      "spriteId": 78,
+      "xOffset": 0,
+      "distance": 82
+    },
+    {
+      "spriteId": 513,
+      "xOffset": 0,
+      "distance": 101
+    },
+    {
+      "spriteId": 105,
+      "xOffset": 0,
+      "distance": 514
+    },
+    {
+      "spriteId": 280,
+      "xOffset": 0,
+      "distance": -44826624
+    },
+    {
+      "spriteId": 244,
+      "xOffset": 500,
+      "distance": 32702963
+    },
+    {
+      "spriteId": 499,
+      "xOffset": 499,
+      "distance": 49414898
+    },
+    {
+      "spriteId": 753,
+      "xOffset": 752,
+      "distance": 65995760
+    },
+    {
+      "spriteId": 1007,
+      "xOffset": 1007,
+      "distance": 49218287
+    },
+    {
+      "spriteId": 752,
+      "xOffset": 1265,
+      "distance": 83035378
+    },
+    {
+      "spriteId": 1524,
+      "xOffset": 1269,
+      "distance": 83232245
+    },
+    {
+      "spriteId": 1271,
+      "xOffset": 1272,
+      "distance": 50332665
+    },
+    {
+      "spriteId": 1537,
+      "xOffset": 2053,
+      "distance": 201657093
+    },
+    {
+      "spriteId": 3589,
+      "xOffset": 3845,
+      "distance": 218434821
+    },
+    {
+      "spriteId": 3333,
+      "xOffset": 3333,
+      "distance": 184880133
+    },
+    {
+      "spriteId": 2821,
+      "xOffset": 2565,
+      "distance": 134678790
+    },
+    {
+      "spriteId": 1799,
+      "xOffset": 1288,
+      "distance": 50988041
+    },
+    {
+      "spriteId": 522,
+      "xOffset": 267,
+      "distance": -15990773
+    },
+    {
+      "spriteId": 3832,
+      "xOffset": 3832,
+      "distance": 218500600
+    },
+    {
+      "spriteId": 3334,
+      "xOffset": 3335,
+      "distance": 252251656
+    },
+    {
+      "spriteId": 3849,
+      "xOffset": 4362,
+      "distance": 319558155
+    },
+    {
+      "spriteId": 4610,
+      "xOffset": 4610,
+      "distance": 302060034
+    },
+    {
+      "spriteId": 4609,
+      "xOffset": 4608,
+      "distance": 301994496
+    },
+    {
+      "spriteId": 4608,
+      "xOffset": 4616,
+      "distance": 302584329
+    },
+    {
+      "spriteId": 4617,
+      "xOffset": 4617,
+      "distance": 302649866
+    },
+    {
+      "spriteId": 4618,
+      "xOffset": 4874,
+      "distance": 319427338
+    },
+    {
+      "spriteId": 4874,
+      "xOffset": 4873,
+      "distance": 319296265
+    },
+    {
+      "spriteId": 266,
+      "xOffset": 0,
+      "distance": 280
+    },
+    {
+      "spriteId": 4237,
+      "xOffset": 4297,
+      "distance": 281616513
+    }
+  ]
+}

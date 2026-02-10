@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOB Horizon Aspect Ratio Tester</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #1a1a2e;
+            color: #eee;
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .controls {
+            flex: 1;
+            min-width: 350px;
+            background: #16213e;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #0f3460;
+        }
+        .viewer {
+            flex: 2;
+            min-width: 500px;
+            background: #16213e;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #0f3460;
+            text-align: center;
+        }
+        .canvas-container {
+            background: #000;
+            border: 2px solid #333;
+            display: inline-block;
+            margin: 20px 0;
+            overflow: auto;
+            max-width: 100%;
+            max-height: 600px;
+        }
+        canvas {
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        .slider-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: #1a1a2e;
+            border-radius: 4px;
+        }
+        .slider-container label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .value-display {
+            font-size: 1.2em;
+            color: #FFC107;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .preset-buttons {
+            margin: 15px 0;
+        }
+        .preset-buttons label {
+            display: block;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+        button {
+            background: #0f3460;
+            color: white;
+            border: 1px solid #4CAF50;
+            padding: 8px 16px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #4CAF50;
+        }
+        button.active {
+            background: #e94560;
+            border-color: #e94560;
+        }
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #1a1a2e;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+        }
+        .info-row {
+            margin: 8px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .file-selector {
+            margin-bottom: 20px;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: #0f3460;
+            color: white;
+            border: 1px solid #4CAF50;
+            border-radius: 4px;
+        }
+        .ratio-category {
+            margin-top: 20px;
+            padding: 10px;
+            background: #1a1a2e;
+            border-radius: 4px;
+        }
+        .ratio-category h3 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+            font-size: 14px;
+        }
+        #loading {
+            color: #FFC107;
+            font-size: 18px;
+            padding: 20px;
+        }
+        .pixel-count {
+            color: #888;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 BOB Horizon Aspect Ratio Tester</h1>
+    <p style="text-align: center; color: #888;">Dynamically reinterprets raw BOB pixel data with different dimensions</p>
+    
+    <div class="container">
+        <div class="controls">
+            <div class="file-selector">
+                <label for="fileSelect">Select BOB File:</label>
+                <select id="fileSelect">
+                    <option value="HORIZONS/CITY.BOB" data-size="230400">CITY.BOB (230,400 bytes)</option>
+                    <option value="HORIZONS/NAPA.BOB" data-size="230400">NAPA.BOB (230,400 bytes)</option>
+                    <option value="HORIZONS/PCH.BOB" data-size="230400">PCH.BOB (230,400 bytes)</option>
+                    <option value="HORIZONS/PENIN.BOB" data-size="230400">PENIN.BOB (230,400 bytes)</option>
+                    <option value="HORIZONS/SIERRA.BOB" data-size="230400">SIERRA.BOB (230,400 bytes)</option>
+                    <option value="HORIZONS/LCITY.BOB" data-size="57600">LCITY.BOB (57,600 bytes)</option>
+                    <option value="HORIZONS/LNAPA.BOB" data-size="57600">LNAPA.BOB (57,600 bytes)</option>
+                    <option value="HORIZONS/LPCH.BOB" data-size="57600">LPCH.BOB (57,600 bytes)</option>
+                    <option value="HORIZONS/LPENIN.BOB" data-size="57600">LPENIN.BOB (57,600 bytes)</option>
+                    <option value="HORIZONS/LSIERRA.BOB" data-size="57600">LSIERRA.BOB (57,600 bytes)</option>
+                </select>
+            </div>
+            
+            <div class="slider-container">
+                <label for="widthSlider">
+                    Width Multiplier: <span id="widthValue" class="value-display">1.00</span>
+                    <span class="pixel-count">(Final: <span id="finalWidth">480</span>px)</span>
+                </label>
+                <input type="range" id="widthSlider" min="0.5" max="4.0" step="0.01" value="1.0">
+            </div>
+            
+            <div class="slider-container">
+                <label for="heightSlider">
+                    Height Multiplier: <span id="heightValue" class="value-display">1.00</span>
+                    <span class="pixel-count">(Final: <span id="finalHeight">480</span>px)</span>
+                </label>
+                <input type="range" id="heightSlider" min="0.5" max="2.0" step="0.01" value="1.0">
+            </div>
+            
+            <div class="ratio-category">
+                <h3>🎯 Common Ratios</h3>
+                <button onclick="setPreset(1, 1)">1:1 Square</button>
+                <button onclick="setPreset(1.333, 1)">4:3</button>
+                <button onclick="setPreset(1.778, 1)">16:9</button>
+                <button onclick="setPreset(2.333, 1)">21:9</button>
+            </div>
+            
+            <div class="ratio-category">
+                <h3>📐 Ultra-Wide</h3>
+                <button onclick="setPreset(2.67, 1)">8:3</button>
+                <button onclick="setPreset(4, 1)">4:1</button>
+                <button onclick="setPreset(5.33, 1)">16:3</button>
+                <button onclick="setPreset(7.11, 1)">7.11:1</button>
+            </div>
+            
+            <div class="ratio-category">
+                <h3>✅ Confirmed Correct Dimensions</h3>
+                <button onclick="setPreset(720/480, 320/480)" style="background: #4CAF50; font-weight: bold; border: 2px solid #FFC107;">720×320 ✓</button>
+                <button onclick="setPreset(600/480, 384/480)">600×384</button>
+                <button onclick="setPreset(640/480, 360/480)">640×360</button>
+                <button onclick="setPreset(800/480, 288/480)">800×288</button>
+                <button onclick="setPreset(960/480, 240/480)">960×240</button>
+            </div>
+            
+            <div class="info">
+                <div class="info-row"><strong>File:</strong> <span id="fileName">CITY.BOB</span></div>
+                <div class="info-row"><strong>File Size:</strong> <span id="fileSize">230,400</span> bytes</div>
+                <div class="info-row"><strong>Total Pixels:</strong> <span id="totalPixels">230,400</span></div>
+                <div class="info-row"><strong>Dimensions:</strong> <span id="dimensions">720×320</span></div>
+                <div class="info-row"><strong>Aspect Ratio:</strong> <span id="aspectRatio" style="color: #FFC107; font-size: 16px;">2.25:1</span></div>
+                <div class="info-row"><strong>Used:</strong> <span id="usedPixels">230,400</span> / <span id="totalPixels2">230,400</span> pixels</div>
+            </div>
+            
+            <button onclick="saveRatio()" style="margin-top: 20px; background: #e94560; width: 100%; font-size: 16px;">
+                💾 Save This Ratio
+            </button>
+        </div>
+        
+        <div class="viewer">
+            <h2>Canvas Preview</h2>
+            <p style="color: #888; font-size: 14px;">Raw pixel data dynamically rendered with current dimensions</p>
+            <div class="canvas-container">
+                <div id="loading">Loading BOB file...</div>
+                <canvas id="previewCanvas" style="display: none;"></canvas>
+            </div>
+            <div id="savedRatios" class="info" style="margin-top: 20px; text-align: left;">
+                <strong>Saved Ratios:</strong><br>
+                <span id="ratiosList" style="color: #888;">None yet</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const widthSlider = document.getElementById('widthSlider');
+        const heightSlider = document.getElementById('heightSlider');
+        const widthValue = document.getElementById('widthValue');
+        const heightValue = document.getElementById('heightValue');
+        const finalWidth = document.getElementById('finalWidth');
+        const finalHeight = document.getElementById('finalHeight');
+        const aspectRatio = document.getElementById('aspectRatio');
+        const dimensions = document.getElementById('dimensions');
+        const usedPixels = document.getElementById('usedPixels');
+        const totalPixels = document.getElementById('totalPixels');
+        const totalPixels2 = document.getElementById('totalPixels2');
+        const fileSelect = document.getElementById('fileSelect');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const canvas = document.getElementById('previewCanvas');
+        const loading = document.getElementById('loading');
+        const ctx = canvas.getContext('2d');
+        
+        // Base dimensions for calculation
+        const BASE_WIDTH = 480;
+        const BASE_HEIGHT = 480;
+        
+        // Current BOB file data
+        let currentFileData = null;
+        let currentFileSize = 230400;
+        let currentFileName = 'CITY.BOB';
+        
+        // Load BOB file
+        async function loadBOBFile(filename) {
+            loading.style.display = 'block';
+            canvas.style.display = 'none';
+            
+            try {
+                const response = await fetch(`/raw/${filename}`);
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${filename}`);
+                }
+                
+                const arrayBuffer = await response.arrayBuffer();
+                currentFileData = new Uint8Array(arrayBuffer);
+                currentFileSize = currentFileData.length;
+                currentFileName = filename;
+                
+                // Update UI
+                fileName.textContent = filename;
+                fileSize.textContent = currentFileSize.toLocaleString();
+                totalPixels.textContent = currentFileSize.toLocaleString();
+                totalPixels2.textContent = currentFileSize.toLocaleString();
+                
+                loading.style.display = 'none';
+                canvas.style.display = 'block';
+                
+                // Initial render
+                updateDisplay();
+            } catch (error) {
+                loading.textContent = `Error: ${error.message}`;
+                console.error('Failed to load BOB file:', error);
+            }
+        }
+        
+        function updateDisplay() {
+            if (!currentFileData) return;
+            
+            const wMult = parseFloat(widthSlider.value);
+            const hMult = parseFloat(heightSlider.value);
+            
+            // Calculate dimensions
+            const width = Math.round(BASE_WIDTH * wMult);
+            const height = Math.round(BASE_HEIGHT * hMult);
+            
+            // Update value displays
+            widthValue.textContent = wMult.toFixed(2);
+            heightValue.textContent = hMult.toFixed(2);
+            finalWidth.textContent = width;
+            finalHeight.textContent = height;
+            
+            // Calculate aspect ratio
+            const ratio = width / height;
+            aspectRatio.textContent = ratio.toFixed(2) + ':1';
+            dimensions.textContent = `${width}×${height}`;
+            
+            // Calculate used pixels (limited by file size)
+            const used = Math.min(width * height, currentFileSize);
+            usedPixels.textContent = used.toLocaleString();
+            
+            // Render canvas
+            renderCanvas(width, height);
+        }
+        
+        function renderCanvas(width, height) {
+            // Set canvas size
+            canvas.width = width;
+            canvas.height = height;
+            
+            // Create ImageData
+            const imageData = ctx.createImageData(width, height);
+            const data = imageData.data;
+            
+            // Fill with palette colors
+            // For now, use grayscale with blue=transparent
+            for (let i = 0; i < width * height; i++) {
+                const pixelIndex = i < currentFileSize ? currentFileData[i] : 0;
+                const offset = i * 4;
+                
+                if (pixelIndex === 0) {
+                    // Transparent
+                    data[offset] = 0;
+                    data[offset + 1] = 0;
+                    data[offset + 2] = 0;
+                    data[offset + 3] = 0;
+                } else {
+                    // Grayscale (will be replaced with actual palette colors)
+                    data[offset] = pixelIndex;
+                    data[offset + 1] = pixelIndex;
+                    data[offset + 2] = pixelIndex;
+                    data[offset + 3] = 255;
+                }
+            }
+            
+            // Draw to canvas
+            ctx.putImageData(imageData, 0, 0);
+            
+            // Scale up for visibility
+            const scale = Math.min(800 / width, 600 / height, 2);
+            if (scale > 1) {
+                canvas.style.width = (width * scale) + 'px';
+                canvas.style.height = (height * scale) + 'px';
+            } else {
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+            }
+        }
+        
+        function setPreset(wMult, hMult) {
+            widthSlider.value = wMult;
+            heightSlider.value = hMult;
+            updateDisplay();
+        }
+        
+        let savedRatios = [];
+        
+        function saveRatio() {
+            if (!currentFileData) return;
+            
+            const wMult = parseFloat(widthSlider.value);
+            const hMult = parseFloat(heightSlider.value);
+            const width = Math.round(BASE_WIDTH * wMult);
+            const height = Math.round(BASE_HEIGHT * hMult);
+            const ratio = (width / height).toFixed(2);
+            
+            const ratioData = {
+                file: currentFileName,
+                width: width,
+                height: height,
+                aspect: parseFloat(ratio),
+                timestamp: new Date().toLocaleTimeString()
+            };
+            
+            savedRatios.push(ratioData);
+            updateRatiosList();
+            
+            // Send to server
+            fetch('/save-ratio', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(ratioData)
+            }).catch(err => console.error('Failed to save:', err));
+        }
+        
+        function updateRatiosList() {
+            const list = document.getElementById('ratiosList');
+            if (savedRatios.length === 0) {
+                list.textContent = 'None yet';
+                list.style.color = '#888';
+            } else {
+                list.innerHTML = savedRatios.slice(-10).map(r => 
+                    `<span style="color: #4CAF50;">${r.file}</span>: ` +
+                    `<span style="color: #FFC107;">${r.width}×${r.height}</span> ` +
+                    `(<span style="color: #e94560;">${r.aspect}:1</span>) at ${r.timestamp}`
+                ).join('<br>');
+            }
+        }
+        
+        // Event listeners
+        fileSelect.addEventListener('change', function() {
+            const filename = this.value;
+            const size = this.options[this.selectedIndex].getAttribute('data-size');
+            currentFileSize = parseInt(size);
+            loadBOBFile(filename);
+        });
+        
+        widthSlider.addEventListener('input', updateDisplay);
+        heightSlider.addEventListener('input', updateDisplay);
+        
+        // Load initial file
+        loadBOBFile('HORIZONS/CITY.BOB');
+        
+        // Load saved ratios
+        fetch('/ratios')
+            .then(r => r.json())
+            .then(data => {
+                savedRatios = data || [];
+                updateRatiosList();
+            })
+            .catch(() => {});
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+AUDIO/*
+VIDEO/*
+TEXT/*
+DATA/*
+IMAGES/*
+Shaders/*
+ROADRASH.EXE
+RASHME.EXE
+RASHPROP.DLL
+RASHICON.DLL
+AWEMAN32.DLL
+cnc-ddraw config.exe
+ddraw.ini
+ddraw.dll
+fix_reg.reg

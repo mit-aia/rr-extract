@@ -1,0 +1,23 @@
+{
+  "name": "extract",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.23.0",
+  "dependencies": {
+    "express": "^5.2.1",
+    "pngjs": "^7.0.0",
+    "sharp": "^0.34.5",
+    "ts-node": "^10.9.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.2",
+    "@types/pngjs": "^6.0.5"
+  }
+}
