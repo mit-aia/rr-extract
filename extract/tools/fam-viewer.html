@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAM File Binary Viewer - Image Offset Tracker</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #0d1117;
+            color: #c9d1d9;
+        }
+        h1 {
+            color: #58a6ff;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 30px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .controls {
+            flex: 1;
+            min-width: 400px;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+        .viewer {
+            flex: 2;
+            min-width: 600px;
+            background: #161b22;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+        }
+        .canvas-wrapper {
+            background: #000;
+            border: 2px solid #30363d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            overflow: auto;
+            max-width: 100%;
+            max-height: 700px;
+            position: relative;
+        }
+        .canvas-container {
+            position: relative;
+            cursor: crosshair;
+            display: inline-block;
+        }
+        canvas {
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        .control-group {
+            margin: 20px 0;
+            padding: 15px;
+            background: #0d1117;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+        }
+        .control-group h3 {
+            margin: 0 0 15px 0;
+            color: #58a6ff;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        .slider-container {
+            margin: 15px 0;
+        }
+        .slider-container label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #c9d1d9;
+        }
+        .slider-container .value-display {
+            color: #58a6ff;
+            font-family: monospace;
+            font-weight: bold;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 8px 0;
+            cursor: pointer;
+            accent-color: #58a6ff;
+        }
+        input[type="number"] {
+            width: 100px;
+            padding: 5px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background: #0d1117;
+            border: 2px dashed #30363d;
+            color: #8b949e;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        input[type="file"]:hover {
+            border-color: #58a6ff;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #c9d1d9;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .preset-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background: #21262d;
+            color: #c9d1d9;
+            border: 1px solid #30363d;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        button:hover {
+            background: #30363d;
+            border-color: #58a6ff;
+        }
+        button.active {
+            background: #238636;
+            border-color: #238636;
+            color: white;
+        }
+        button.primary {
+            background: #1f6feb;
+            border-color: #1f6feb;
+            color: white;
+        }
+        button.primary:hover {
+            background: #388bfd;
+        }
+        button.danger {
+            background: #da3633;
+            border-color: #da3633;
+            color: white;
+        }
+        button.danger:hover {
+            background: #f85149;
+        }
+        button.success {
+            background: #238636;
+            border-color: #238636;
+            color: white;
+        }
+        button.success:hover {
+            background: #2ea043;
+        }
+        button.zoom-btn {
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        .info-panel {
+            margin-top: 20px;
+            padding: 15px;
+            background: #0d1117;
+            border-radius: 6px;
+            border-left: 4px solid #58a6ff;
+        }
+        .info-row {
+            margin: 8px 0;
+            font-family: monospace;
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .info-label {
+            color: #8b949e;
+        }
+        .info-value {
+            color: #c9d1d9;
+        }
+        .info-value.highlight {
+            color: #58a6ff;
+            font-weight: bold;
+        }
+        #loading {
+            color: #f0883e;
+            font-size: 18px;
+            padding: 40px;
+            text-align: center;
+        }
+        .file-selector {
+            margin-bottom: 20px;
+        }
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .checkbox-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #58a6ff;
+        }
+        .byte-preview {
+            margin-top: 15px;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #8b949e;
+            max-height: 150px;
+            overflow: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .quick-presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+        .quick-presets button {
+            padding: 6px 8px;
+            font-size: 11px;
+        }
+        
+        /* Marked images list */
+        .marked-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .marked-item {
+            padding: 10px;
+            border-bottom: 1px solid #30363d;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            transition: background 0.2s;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .marked-item:hover {
+            background: #21262d;
+        }
+        .marked-item.selected {
+            background: #1f6feb;
+            color: white;
+        }
+        .marked-item:last-child {
+            border-bottom: none;
+        }
+        .marked-info {
+            flex: 1;
+        }
+        .marked-info strong {
+            color: #58a6ff;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .marked-details {
+            color: #8b949e;
+            font-size: 11px;
+        }
+        .marked-item.selected .marked-details {
+            color: #c9d1d9;
+        }
+        .marked-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .marked-actions button {
+            padding: 4px 8px;
+            font-size: 10px;
+        }
+        
+        /* Selection overlay */
+        .selection-overlay {
+            position: absolute;
+            border: 2px dashed #58a6ff;
+            background: rgba(88, 166, 255, 0.2);
+            pointer-events: none;
+            display: none;
+        }
+        .selection-overlay.active {
+            display: block;
+        }
+        
+        /* Marked image boundaries */
+        .marked-boundary {
+            position: absolute;
+            border: 1px solid #7ee787;
+            background: rgba(126, 231, 135, 0.1);
+            pointer-events: none;
+        }
+        .marked-boundary.selected {
+            border: 2px solid #58a6ff;
+            background: rgba(88, 166, 255, 0.2);
+        }
+        
+        /* JSON output panel */
+        .json-panel {
+            margin-top: 15px;
+            padding: 15px;
+            background: #0d1117;
+            border-radius: 6px;
+            border: 1px solid #238636;
+        }
+        .json-panel pre {
+            margin: 0;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #30363d;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #7ee787;
+            max-height: 200px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+        
+        /* Coordinates display */
+        .coords-display {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: #58a6ff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            z-index: 1000;
+            display: none;
+        }
+        .coords-display.active {
+            display: block;
+        }
+        
+        /* Zoom controls */
+        .zoom-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .zoom-level {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 15px;
+            background: #21262d;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        /* Canvas pixel indicator */
+        .pixel-info {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #f0883e;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            pointer-events: none;
+            display: none;
+        }
+        .pixel-info.active {
+            display: block;
+        }
+        
+        /* Large input for offset */
+        .large-input input[type="number"] {
+            width: 120px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>FAM File Binary Viewer - Image Offset Tracker</h1>
+    <p class="subtitle">Mark image starting pixels and track their offsets/dimensions in JSON</p>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-group">
+                <h3>File Selection</h3>
+                <div class="file-selector">
+                    <label>Choose FAM file:</label>
+                    <select id="fileSelect">
+                        <option value="">-- Select a file --</option>
+                    </select>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label>Or upload custom file:</label>
+                    <input type="file" id="fileUpload" accept=".raw,.bin,.fam,.FAM">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Zoom Controls</h3>
+                <div class="zoom-controls">
+                    <button class="zoom-btn" onclick="setZoom(0.5)">0.5x</button>
+                    <button class="zoom-btn" onclick="setZoom(1)">1x</button>
+                    <button class="zoom-btn" onclick="setZoom(2)">2x</button>
+                    <button class="zoom-btn" onclick="setZoom(4)">4x</button>
+                    <button class="zoom-btn" onclick="setZoom(8)">8x</button>
+                </div>
+                <div class="zoom-level">
+                    <span>Zoom:</span>
+                    <span id="zoomLevel" style="color: #58a6ff; font-weight: bold;">1.0x</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Mark Image Starting Pixel</h3>
+                <p style="font-size: 12px; color: #8b949e; margin-bottom: 10px;">
+                    Click on canvas to mark where an image starts, then set dimensions below
+                </p>
+                <div class="slider-container large-input">
+                    <label>
+                        Start Offset (bytes from file start)
+                        <span class="value-display"><input type="number" id="startOffsetInput" value="0" min="0" max="10000000" step="1"></span>
+                    </label>
+                    <input type="range" id="startOffsetSlider" min="0" max="100000" value="0">
+                </div>
+                <div class="slider-container">
+                    <label>
+                        Image Width (px)
+                        <span class="value-display"><input type="number" id="imgWidthInput" value="128" min="1" max="2048"></span>
+                    </label>
+                    <input type="range" id="imgWidthSlider" min="1" max="512" value="128">
+                </div>
+                <div class="slider-container">
+                    <label>
+                        Image Height (px)
+                        <span class="value-display"><input type="number" id="imgHeightInput" value="128" min="1" max="2048"></span>
+                    </label>
+                    <input type="range" id="imgHeightSlider" min="1" max="512" value="128">
+                </div>
+                <div style="margin-top: 10px;">
+                    <label style="font-size: 12px; color: #8b949e;">Image Name:</label>
+                    <input type="text" id="imageNameInput" value="" placeholder="e.g., Frame_1" style="width: 100%; margin-top: 5px; padding: 8px; background: #0d1117; border: 1px solid #30363d; color: #c9d1d9; border-radius: 4px; font-family: monospace;">
+                </div>
+                <button class="success" onclick="addMarkedImage()" style="width: 100%; margin-top: 15px;">
+                    ➕ Mark Image
+                </button>
+                <button class="danger" onclick="clearMarkInputs()" style="width: 100%; margin-top: 5px;">
+                    🗑️ Clear Inputs
+                </button>
+            </div>
+
+            <div class="control-group">
+                <h3>Display Offset (File Header Skip)</h3>
+                <div class="slider-container large-input">
+                    <label>
+                        Offset (bytes to skip)
+                        <span class="value-display"><input type="number" id="offsetInput" value="0" min="0" max="10000000" step="1"></span>
+                    </label>
+                    <input type="range" id="offsetSlider" min="0" max="100000" value="0">
+                </div>
+                <div class="slider-container">
+                    <label>
+                        Data Length (0 = all)
+                        <span class="value-display"><input type="number" id="lengthInput" value="0" min="0" max="10000000"></span>
+                    </label>
+                    <input type="range" id="lengthSlider" min="0" max="500000" value="0">
+                </div>
+                <div class="quick-presets">
+                    <button onclick="setOffset(0)">No Skip</button>
+                    <button onclick="setOffset(456)">+456</button>
+                    <button onclick="setOffset(512)">+512</button>
+                    <button onclick="setOffset(1024)">+1K</button>
+                    <button onclick="setOffset(2048)">+2K</button>
+                    <button onclick="setOffset(4096)">+4K</button>
+                    <button onclick="setOffset(8192)">+8K</button>
+                    <button onclick="setOffset(16384)">+16K</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Canvas Dimensions</h3>
+                <div class="slider-container">
+                    <label>
+                        Canvas Width
+                        <span class="value-display"><input type="number" id="widthInput" value="320" min="1" max="2048"></span>
+                    </label>
+                    <input type="range" id="widthSlider" min="1" max="1024" value="320">
+                </div>
+                <div class="slider-container">
+                    <label>
+                        Canvas Height
+                        <span class="value-display"><input type="number" id="heightInput" value="256" min="1" max="2048"></span>
+                    </label>
+                    <input type="range" id="heightSlider" min="1" max="2048" value="256">
+                </div>
+                <div class="quick-presets">
+                    <button onclick="setDimensions(320, 256)">320×256</button>
+                    <button onclick="setDimensions(256, 320)">256×320</button>
+                    <button onclick="setDimensions(512, 160)">512×160</button>
+                    <button onclick="setDimensions(256, 256)">256×256</button>
+                    <button onclick="setDimensions(400, 256)">400×256</button>
+                    <button onclick="setDimensions(128, 128)">128×128</button>
+                    <button onclick="setDimensions(640, 122)">640×122</button>
+                    <button onclick="setDimensions(720, 320)">720×320</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Display Options</h3>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="grayscaleCheck" checked>
+                    <label for="grayscaleCheck">Grayscale (index = brightness)</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="paletteCheck">
+                    <label for="paletteCheck">Use Palette Colors</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="flipYCheck">
+                    <label for="flipYCheck">Flip vertically (bottom-up)</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="showGridCheck">
+                    <label for="showGridCheck">Show grid overlay</label>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" id="showMarkedCheck" checked>
+                    <label for="showMarkedCheck">Show marked images</label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Marked Images</h3>
+                <div class="marked-list" id="markedList">
+                    <div style="padding: 20px; text-align: center; color: #8b949e;">
+                        No images marked yet<br>
+                        Click on canvas to mark image starting points
+                    </div>
+                </div>
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <button class="danger" onclick="clearAllMarked()" style="flex: 1;">
+                        Clear All
+                    </button>
+                    <button class="primary" onclick="saveJsonDocument()" style="flex: 1;">
+                        Save JSON
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>JSON Output Preview</h3>
+                <div class="json-panel">
+                    <pre id="jsonPreview">{"file": null, "markedImages": []}</pre>
+                </div>
+                <button class="primary" onclick="downloadJson()" style="width: 100%; margin-top: 10px;">
+                    📥 Download JSON
+                </button>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-row">
+                    <span class="info-label">File:</span>
+                    <span class="info-value highlight" id="fileName">None</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">File Size:</span>
+                    <span class="info-value" id="fileSize">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Canvas:</span>
+                    <span class="info-value highlight" id="dimensions">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Pixels Used:</span>
+                    <span class="info-value" id="pixelsUsed">-</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Display Offset:</span>
+                    <span class="info-value" id="offsetDisplay">0</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Marked Images:</span>
+                    <span class="info-value highlight" id="markedCount">0</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>First 64 Bytes (Hex)</h3>
+                <div class="byte-preview" id="hexPreview">No file loaded</div>
+            </div>
+        </div>
+
+        <div class="viewer">
+            <h2>Preview</h2>
+            <p style="color: #8b949e; font-size: 14px; margin-bottom: 10px;">
+                Click on the image to mark where a sprite/frame starts. Green boxes show marked images.
+            </p>
+            <div class="canvas-wrapper" id="canvasWrapper">
+                <div id="loading">Select a FAM file to begin</div>
+                <div class="canvas-container" id="canvasContainer" style="display: none;">
+                    <canvas id="previewCanvas"></canvas>
+                    <div class="pixel-info" id="pixelInfo">Offset: 0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="coords-display" id="coordsDisplay">
+        Canvas X: <span id="coordX">0</span>, Y: <span id="coordY">0</span>
+    </div>
+
+    <script>
+        // UI Elements
+        const fileSelect = document.getElementById('fileSelect');
+        const fileUpload = document.getElementById('fileUpload');
+        const widthSlider = document.getElementById('widthSlider');
+        const heightSlider = document.getElementById('heightSlider');
+        const widthInput = document.getElementById('widthInput');
+        const heightInput = document.getElementById('heightInput');
+        const offsetSlider = document.getElementById('offsetSlider');
+        const lengthSlider = document.getElementById('lengthSlider');
+        const offsetInput = document.getElementById('offsetInput');
+        const lengthInput = document.getElementById('lengthInput');
+        const grayscaleCheck = document.getElementById('grayscaleCheck');
+        const paletteCheck = document.getElementById('paletteCheck');
+        const flipYCheck = document.getElementById('flipYCheck');
+        const showGridCheck = document.getElementById('showGridCheck');
+        const showMarkedCheck = document.getElementById('showMarkedCheck');
+        const canvas = document.getElementById('previewCanvas');
+        const canvasContainer = document.getElementById('canvasContainer');
+        const canvasWrapper = document.getElementById('canvasWrapper');
+        const loading = document.getElementById('loading');
+        const coordsDisplay = document.getElementById('coordsDisplay');
+        const pixelInfo = document.getElementById('pixelInfo');
+        
+        // Marked image UI elements
+        const startOffsetSlider = document.getElementById('startOffsetSlider');
+        const startOffsetInput = document.getElementById('startOffsetInput');
+        const imgWidthSlider = document.getElementById('imgWidthSlider');
+        const imgHeightSlider = document.getElementById('imgHeightSlider');
+        const imgWidthInput = document.getElementById('imgWidthInput');
+        const imgHeightInput = document.getElementById('imgHeightInput');
+        const imageNameInput = document.getElementById('imageNameInput');
+
+        // Info displays
+        const fileNameDisplay = document.getElementById('fileName');
+        const fileSizeDisplay = document.getElementById('fileSize');
+        const dimensionsDisplay = document.getElementById('dimensions');
+        const pixelsUsedDisplay = document.getElementById('pixelsUsed');
+        const offsetDisplay = document.getElementById('offsetDisplay');
+        const hexPreview = document.getElementById('hexPreview');
+        const markedCountDisplay = document.getElementById('markedCount');
+        const markedList = document.getElementById('markedList');
+        const jsonPreview = document.getElementById('jsonPreview');
+        const zoomLevelDisplay = document.getElementById('zoomLevel');
+
+        // Current file data
+        let currentFileData = null;
+        let currentFileName = 'None';
+        let currentFileSize = 0;
+        let paletteData = null;
+        
+        // Marked images tracking
+        let markedImages = [];
+        let selectedMarkedIndex = -1;
+        let currentZoom = 1;
+        
+        // Canvas interaction
+        let isClicking = false;
+
+        // FAM files list
+        const famFiles = [
+            'FAM_1.FAM', 'FAM_2.FAM', 'FAM_3.FAM', 'FAM_4.FAM', 'FAM_5.FAM',
+            'FAM_6.FAM', 'FAM_7.FAM', 'FAM_8.FAM', 'FAM_9.FAM', 'FAM_10.FAM',
+            'FAM_11.FAM', 'FAM_12.FAM', 'FAM_13.FAM', 'FAM_14.FAM', 'FAM_15.FAM',
+            'FAM_16.FAM', 'FAM_17.FAM', 'FAM_18.FAM', 'FAM_19.FAM', 'FAM_20.FAM'
+        ];
+
+        // Initialize file selector
+        famFiles.forEach(file => {
+            const option = document.createElement('option');
+            option.value = file;
+            option.textContent = file;
+            fileSelect.appendChild(option);
+        });
+
+// Set zoom level
+function setZoom(level) {
+    currentZoom = level;
+    const baseWidth = parseInt(widthInput.value);
+    const baseHeight = parseInt(heightInput.value);
+    
+    // Set canvas display size (CSS) - pixels at zoom level
+    canvas.style.width = (baseWidth * currentZoom) + 'px';
+    canvas.style.height = (baseHeight * currentZoom) + 'px';
+    
+    // Keep internal resolution unchanged
+    canvas.width = baseWidth;
+    canvas.height = baseHeight;
+    
+    zoomLevelDisplay.textContent = `${currentZoom}x`;
+    
+    // Re-render at correct resolution
+    renderCanvas();
+}
+
+        // Load FAM file
+        async function loadFamFile(filename) {
+            loading.style.display = 'block';
+            canvasContainer.style.display = 'none';
+
+            try {
+                const response = await fetch(`/raw-fam/${filename}`);
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${filename}`);
+                }
+
+                const arrayBuffer = await response.arrayBuffer();
+                currentFileData = new Uint8Array(arrayBuffer);
+                currentFileSize = currentFileData.length;
+                currentFileName = filename;
+
+                updateFileInfo();
+                updateHexPreview();
+
+                loading.style.display = 'none';
+                canvasContainer.style.display = 'block';
+
+                renderCanvas();
+            } catch (error) {
+                loading.textContent = `Error: ${error.message}`;
+                console.error('Failed to load FAM file:', error);
+            }
+        }
+
+        // Load uploaded file
+        function loadUploadedFile(file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                currentFileData = new Uint8Array(e.target.result);
+                currentFileSize = currentFileData.length;
+                currentFileName = file.name;
+                
+                updateFileInfo();
+                updateHexPreview();
+
+                loading.style.display = 'none';
+                canvasContainer.style.display = 'block';
+
+                renderCanvas();
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        // Load palette from server
+        async function loadPalette() {
+            try {
+                const response = await fetch('/palette.json');
+                if (response.ok) {
+                    paletteData = await response.json();
+                    console.log(`Loaded palette with ${paletteData.length} colors`);
+                } else {
+                    console.warn('Could not load palette.json');
+                    paletteData = null;
+                }
+            } catch (e) {
+                console.warn('Failed to load palette:', e);
+                paletteData = null;
+            }
+        }
+
+        // Update file info display
+        function updateFileInfo() {
+            fileNameDisplay.textContent = currentFileName;
+            fileSizeDisplay.textContent = currentFileSize.toLocaleString() + ' bytes';
+            updateDimensionsInfo();
+        }
+
+        // Update hex preview
+        function updateHexPreview() {
+            if (!currentFileData) {
+                hexPreview.textContent = 'No file loaded';
+                return;
+            }
+
+            let hex = '';
+            const bytesToShow = Math.min(64, currentFileData.length);
+            for (let i = 0; i < bytesToShow; i += 16) {
+                hex += i.toString(16).padStart(4, '0') + ': ';
+                for (let j = 0; j < 16 && i + j < bytesToShow; j++) {
+                    hex += currentFileData[i + j].toString(16).padStart(2, '0') + ' ';
+                }
+                hex += '\n';
+            }
+            hexPreview.textContent = hex;
+        }
+
+        // Update dimensions info
+        function updateDimensionsInfo() {
+            const width = parseInt(widthInput.value);
+            const height = parseInt(heightInput.value);
+            const offset = parseInt(offsetInput.value);
+            const length = parseInt(lengthInput.value) || (currentFileSize - offset);
+
+            dimensionsDisplay.textContent = `${width}×${height}`;
+
+            const pixelsNeeded = width * height;
+            const pixelsAvailable = Math.max(0, currentFileSize - offset);
+            const pixelsUsed = Math.min(pixelsNeeded, pixelsAvailable);
+
+            pixelsUsedDisplay.textContent = `${pixelsUsed.toLocaleString()} / ${pixelsAvailable.toLocaleString()}`;
+            offsetDisplay.textContent = offset.toLocaleString();
+            markedCountDisplay.textContent = markedImages.length;
+        }
+
+        // Calculate file offset from canvas coordinates
+        function canvasToOffset(canvasX, canvasY) {
+            const displayOffset = parseInt(offsetInput.value);
+            const canvasWidth = parseInt(widthInput.value);
+            const flipY = flipYCheck.checked;
+            const height = parseInt(heightInput.value);
+            
+            let pixelIndex;
+            if (flipY) {
+                pixelIndex = (height - 1 - canvasY) * canvasWidth + canvasX;
+            } else {
+                pixelIndex = canvasY * canvasWidth + canvasX;
+            }
+            
+            return displayOffset + pixelIndex;
+        }
+
+// Render canvas
+function renderCanvas() {
+    if (!currentFileData) return;
+
+    const width = parseInt(widthInput.value);
+    const height = parseInt(heightInput.value);
+    const offset = parseInt(offsetInput.value);
+    const length = parseInt(lengthInput.value) || (currentFileSize - offset);
+    const grayscale = grayscaleCheck.checked;
+    const usePalette = paletteCheck.checked;
+    const flipY = flipYCheck.checked;
+    const showGrid = showGridCheck.checked;
+
+    // Set internal resolution
+    canvas.width = width;
+    canvas.height = height;
+    
+    // Update CSS display size to match current zoom
+    canvas.style.width = (width * currentZoom) + 'px';
+    canvas.style.height = (height * currentZoom) + 'px';
+
+            const ctx = canvas.getContext('2d');
+            const imageData = ctx.createImageData(width, height);
+            const data = imageData.data;
+
+            // Fill with pixel data
+            for (let y = 0; y < height; y++) {
+                for (let x = 0; x < width; x++) {
+                    const pixelIndex = y * width + x;
+                    const dataIndex = flipY ? ((height - 1 - y) * width + x) : pixelIndex;
+                    const fileOffset = offset + dataIndex;
+
+                    let r, g, b, a;
+
+                    if (fileOffset < currentFileSize && dataIndex < length) {
+                        const pixel = currentFileData[fileOffset];
+
+                        if (usePalette && paletteData && paletteData[pixel]) {
+                            const color = paletteData[pixel];
+                            r = color.r;
+                            g = color.g;
+                            b = color.b;
+                            a = pixel === 0 ? 0 : 255;
+                        } else if (grayscale) {
+                            r = pixel;
+                            g = pixel;
+                            b = pixel;
+                            a = 255;
+                        } else {
+                            r = ((pixel >> 5) & 7) * 32;
+                            g = ((pixel >> 2) & 7) * 32;
+                            b = (pixel & 3) * 64;
+                            a = 255;
+                        }
+                    } else {
+                        r = 64;
+                        g = 0;
+                        b = 0;
+                        a = 255;
+                    }
+
+                    const idx = (y * width + x) * 4;
+                    data[idx] = r;
+                    data[idx + 1] = g;
+                    data[idx + 2] = b;
+                    data[idx + 3] = a;
+                }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+
+            // Draw grid if enabled
+            if (showGrid) {
+                ctx.strokeStyle = 'rgba(255, 0, 0, 0.3)';
+                ctx.lineWidth = 1;
+
+                for (let x = 0; x < width; x += 128) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < height; y += 128) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+            }
+
+            // Draw marked image boundaries
+            if (showMarkedCheck.checked) {
+                drawMarkedBoundaries();
+            }
+
+            updateDimensionsInfo();
+            updateJsonPreview();
+        }
+
+        // Draw marked image boundaries
+        function drawMarkedBoundaries() {
+            if (markedImages.length === 0) return;
+            
+            const ctx = canvas.getContext('2d');
+            const displayOffset = parseInt(offsetInput.value);
+            const canvasWidth = parseInt(widthInput.value);
+            const flipY = flipYCheck.checked;
+            const canvasHeight = parseInt(heightInput.value);
+            
+            markedImages.forEach((img, index) => {
+                // Calculate position on canvas
+                let relativeOffset = img.startOffset - displayOffset;
+                if (relativeOffset < 0 || relativeOffset >= canvasWidth * canvasHeight) return;
+                
+                let canvasX = relativeOffset % canvasWidth;
+                let canvasY = Math.floor(relativeOffset / canvasWidth);
+                
+                if (flipY) {
+                    canvasY = canvasHeight - 1 - canvasY;
+                }
+                
+                // Draw boundary
+                if (index === selectedMarkedIndex) {
+                    ctx.strokeStyle = '#58a6ff';
+                    ctx.fillStyle = 'rgba(88, 166, 255, 0.2)';
+                    ctx.lineWidth = 2;
+                } else {
+                    ctx.strokeStyle = '#7ee787';
+                    ctx.fillStyle = 'rgba(126, 231, 135, 0.1)';
+                    ctx.lineWidth = 1;
+                }
+                
+                ctx.fillRect(canvasX, canvasY, img.width, img.height);
+                ctx.strokeRect(canvasX, canvasY, img.width, img.height);
+                
+                // Draw label
+                ctx.fillStyle = index === selectedMarkedIndex ? '#58a6ff' : '#7ee787';
+                ctx.font = 'bold 11px monospace';
+                ctx.fillText(img.name || `#${index + 1}`, canvasX + 2, canvasY - 2);
+            });
+        }
+
+        // Add marked image
+        function addMarkedImage() {
+            if (!currentFileData) {
+                alert('Please load a FAM file first');
+                return;
+            }
+            
+            const startOffset = parseInt(startOffsetInput.value);
+            const width = parseInt(imgWidthInput.value);
+            const height = parseInt(imgHeightInput.value);
+            const name = imageNameInput.value.trim() || `Image_${markedImages.length + 1}`;
+            
+            if (startOffset < 0 || startOffset >= currentFileSize) {
+                alert(`Invalid offset: ${startOffset}. File size: ${currentFileSize}`);
+                return;
+            }
+            
+            const markedImage = {
+                id: markedImages.length,
+                name: name,
+                startOffset: startOffset,
+                width: width,
+                height: height,
+                fileSize: currentFileSize,
+                timestamp: new Date().toISOString()
+            };
+            
+            markedImages.push(markedImage);
+            selectMarkedImage(markedImages.length - 1);
+            updateMarkedList();
+            updateJsonPreview();
+            renderCanvas();
+            
+            // Auto-generate next name
+            const nextNum = markedImages.length + 1;
+            imageNameInput.value = name.replace(/\d+$/, '') + nextNum;
+        }
+
+        // Select marked image
+        function selectMarkedImage(index) {
+            selectedMarkedIndex = index;
+            updateMarkedList();
+            
+            if (index >= 0 && index < markedImages.length) {
+                const img = markedImages[index];
+                startOffsetInput.value = img.startOffset;
+                imgWidthInput.value = img.width;
+                imgHeightInput.value = img.height;
+                imageNameInput.value = img.name;
+                
+                // Update sliders
+                startOffsetSlider.value = Math.min(img.startOffset, 100000);
+                imgWidthSlider.value = Math.min(img.width, 512);
+                imgHeightSlider.value = Math.min(img.height, 512);
+                
+                renderCanvas();
+            }
+        }
+
+        // Update marked list UI
+        function updateMarkedList() {
+            if (markedImages.length === 0) {
+                markedList.innerHTML = `
+                    <div style="padding: 20px; text-align: center; color: #8b949e;">
+                        No images marked yet<br>
+                        Click on canvas to mark image starting points
+                    </div>
+                `;
+                return;
+            }
+            
+            markedList.innerHTML = '';
+            markedImages.forEach((img, index) => {
+                const item = document.createElement('div');
+                item.className = 'marked-item' + (index === selectedMarkedIndex ? ' selected' : '');
+                item.innerHTML = `
+                    <div class="marked-info">
+                        <strong>${img.name}</strong>
+                        <div class="marked-details">
+                            Offset: ${img.startOffset.toLocaleString()} bytes<br>
+                            Size: ${img.width}×${img.height}px
+                        </div>
+                    </div>
+                    <div class="marked-actions">
+                        <button onclick="event.stopPropagation(); selectMarkedImage(${index})">👁️</button>
+                        <button onclick="event.stopPropagation(); deleteMarkedImage(${index})">🗑️</button>
+                    </div>
+                `;
+                item.onclick = () => selectMarkedImage(index);
+                markedList.appendChild(item);
+            });
+            
+            updateDimensionsInfo();
+        }
+
+        // Delete marked image
+        function deleteMarkedImage(index) {
+            if (index < 0 || index >= markedImages.length) return;
+            
+            markedImages.splice(index, 1);
+            
+            // Re-index
+            markedImages.forEach((img, i) => {
+                img.id = i;
+            });
+            
+            if (selectedMarkedIndex === index) {
+                selectedMarkedIndex = -1;
+            } else if (selectedMarkedIndex > index) {
+                selectedMarkedIndex--;
+            }
+            
+            updateMarkedList();
+            updateJsonPreview();
+            renderCanvas();
+        }
+
+        // Clear all marked images
+        function clearAllMarked() {
+            if (markedImages.length > 0 && !confirm('Clear all marked images?')) {
+                return;
+            }
+            markedImages = [];
+            selectedMarkedIndex = -1;
+            updateMarkedList();
+            updateJsonPreview();
+            renderCanvas();
+        }
+
+        // Clear mark inputs
+        function clearMarkInputs() {
+            startOffsetInput.value = 0;
+            imgWidthInput.value = 128;
+            imgHeightInput.value = 128;
+            imageNameInput.value = '';
+            startOffsetSlider.value = 0;
+            imgWidthSlider.value = 128;
+            imgHeightSlider.value = 128;
+            selectedMarkedIndex = -1;
+            updateMarkedList();
+            renderCanvas();
+        }
+
+        // Update JSON preview
+        function updateJsonPreview() {
+            const json = {
+                file: currentFileName,
+                fileSize: currentFileSize,
+                displayOffset: parseInt(offsetInput.value),
+                canvasWidth: parseInt(widthInput.value),
+                canvasHeight: parseInt(heightInput.value),
+                markedImages: markedImages.map(img => ({
+                    name: img.name,
+                    startOffset: img.startOffset,
+                    width: img.width,
+                    height: img.height
+                })),
+                timestamp: new Date().toISOString()
+            };
+            
+            jsonPreview.textContent = JSON.stringify(json, null, 2);
+        }
+
+        // Save JSON document to server
+        async function saveJsonDocument() {
+            if (markedImages.length === 0) {
+                alert('No images marked to save');
+                return;
+            }
+            
+            const json = {
+                file: currentFileName,
+                fileSize: currentFileSize,
+                displayOffset: parseInt(offsetInput.value),
+                canvasWidth: parseInt(widthInput.value),
+                canvasHeight: parseInt(heightInput.value),
+                markedImages: markedImages.map(img => ({
+                    name: img.name,
+                    startOffset: img.startOffset,
+                    width: img.width,
+                    height: img.height
+                })),
+                timestamp: new Date().toISOString()
+            };
+            
+            try {
+                const response = await fetch('/save-fam-markers', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(json)
+                });
+                
+                if (response.ok) {
+                    alert(`Saved ${markedImages.length} marked images to JSON document`);
+                } else {
+                    throw new Error('Server error');
+                }
+            } catch (err) {
+                console.error('Failed to save:', err);
+                // Fallback to localStorage
+                localStorage.setItem(`fam_markers_${currentFileName}`, JSON.stringify(json));
+                alert('Saved to browser storage (fallback)');
+            }
+        }
+
+        // Download JSON file
+        function downloadJson() {
+            if (markedImages.length === 0) {
+                alert('No images marked to download');
+                return;
+            }
+            
+            const json = {
+                file: currentFileName,
+                fileSize: currentFileSize,
+                displayOffset: parseInt(offsetInput.value),
+                canvasWidth: parseInt(widthInput.value),
+                canvasHeight: parseInt(heightInput.value),
+                markedImages: markedImages.map(img => ({
+                    name: img.name,
+                    startOffset: img.startOffset,
+                    width: img.width,
+                    height: img.height
+                })),
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${currentFileName.replace('.FAM', '')}_markers.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Canvas click handler
+        canvas.addEventListener('click', (e) => {
+            if (!currentFileData) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const canvasX = Math.floor((e.clientX - rect.left) * scaleX);
+            const canvasY = Math.floor((e.clientY - rect.top) * scaleY);
+            
+            // Calculate file offset
+            const fileOffset = canvasToOffset(canvasX, canvasY);
+            
+            // Update inputs
+            startOffsetInput.value = fileOffset;
+            startOffsetSlider.value = Math.min(fileOffset, 100000);
+            
+            // Show pixel info
+            pixelInfo.textContent = `Offset: ${fileOffset.toLocaleString()} | Canvas: (${canvasX}, ${canvasY})`;
+            pixelInfo.classList.add('active');
+            setTimeout(() => pixelInfo.classList.remove('active'), 2000);
+            
+            // Auto-select if clicking on an existing marked image
+            const displayOffset = parseInt(offsetInput.value);
+            const canvasWidth = parseInt(widthInput.value);
+            const flipY = flipYCheck.checked;
+            const canvasHeight = parseInt(heightInput.value);
+            
+            let foundIndex = -1;
+            markedImages.forEach((img, index) => {
+                let relativeOffset = img.startOffset - displayOffset;
+                if (relativeOffset < 0) return;
+                
+                let imgX = relativeOffset % canvasWidth;
+                let imgY = Math.floor(relativeOffset / canvasWidth);
+                
+                if (flipY) {
+                    imgY = canvasHeight - 1 - imgY;
+                }
+                
+                if (canvasX >= imgX && canvasX < imgX + img.width &&
+                    canvasY >= imgY && canvasY < imgY + img.height) {
+                    foundIndex = index;
+                }
+            });
+            
+            if (foundIndex >= 0) {
+                selectMarkedImage(foundIndex);
+            }
+        });
+
+        // Canvas mouse move for coordinates
+        canvas.addEventListener('mousemove', (e) => {
+            if (!currentFileData) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const canvasX = Math.floor((e.clientX - rect.left) * scaleX);
+            const canvasY = Math.floor((e.clientY - rect.top) * scaleY);
+            
+            const fileOffset = canvasToOffset(canvasX, canvasY);
+            
+            document.getElementById('coordX').textContent = canvasX;
+            document.getElementById('coordY').textContent = canvasY;
+            coordsDisplay.classList.add('active');
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            coordsDisplay.classList.remove('active');
+        });
+
+        // Preset functions
+        function setDimensions(w, h) {
+            widthInput.value = w;
+            heightInput.value = h;
+            widthSlider.value = Math.min(w, 1024);
+            heightSlider.value = Math.min(h, 1024);
+            renderCanvas();
+        }
+
+        function setOffset(offset) {
+            offsetInput.value = offset;
+            offsetSlider.value = Math.min(offset, 100000);
+            renderCanvas();
+        }
+
+        // Event listeners
+        fileSelect.addEventListener('change', function() {
+            if (this.value) {
+                loadFamFile(this.value);
+            }
+        });
+
+        fileUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                loadUploadedFile(file);
+            }
+        });
+
+        // Sync sliders with number inputs
+        widthSlider.addEventListener('input', function() {
+            widthInput.value = this.value;
+            renderCanvas();
+        });
+
+        heightSlider.addEventListener('input', function() {
+            heightInput.value = this.value;
+            renderCanvas();
+        });
+
+        offsetSlider.addEventListener('input', function() {
+            offsetInput.value = this.value;
+            renderCanvas();
+        });
+
+        lengthSlider.addEventListener('input', function() {
+            lengthInput.value = this.value;
+            renderCanvas();
+        });
+
+        // Marked image controls
+        startOffsetSlider.addEventListener('input', function() {
+            startOffsetInput.value = this.value;
+        });
+
+        startOffsetInput.addEventListener('change', function() {
+            startOffsetSlider.value = Math.min(this.value, 100000);
+        });
+
+        imgWidthSlider.addEventListener('input', function() {
+            imgWidthInput.value = this.value;
+        });
+
+        imgHeightSlider.addEventListener('input', function() {
+            imgHeightInput.value = this.value;
+        });
+
+        // Number input changes
+        widthInput.addEventListener('change', function() {
+            widthSlider.value = Math.min(this.value, 1024);
+            renderCanvas();
+        });
+
+        heightInput.addEventListener('change', function() {
+            heightSlider.value = Math.min(this.value, 2048);
+            renderCanvas();
+        });
+
+        offsetInput.addEventListener('change', function() {
+            offsetSlider.value = Math.min(this.value, 100000);
+            renderCanvas();
+        });
+
+        lengthInput.addEventListener('change', renderCanvas);
+
+        // Checkbox changes
+        grayscaleCheck.addEventListener('change', renderCanvas);
+        paletteCheck.addEventListener('change', renderCanvas);
+        flipYCheck.addEventListener('change', renderCanvas);
+        showGridCheck.addEventListener('change', renderCanvas);
+        showMarkedCheck.addEventListener('change', renderCanvas);
+
+        // Load palette on startup
+        loadPalette();
+    </script>
+</body>
+</html>

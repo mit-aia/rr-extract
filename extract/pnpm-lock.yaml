@@ -11,6 +11,9 @@ importers:
       express:
         specifier: ^5.2.1
         version: 5.2.1
+      implode-decoder:
+        specifier: ^1.0.2
+        version: 1.0.2
       pngjs:
         specifier: ^7.0.0
         version: 7.0.0
@@ -350,6 +353,9 @@ packages:
   iconv-lite@0.7.2:
     resolution: {integrity: sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==}
     engines: {node: '>=0.10.0'}
+
+  implode-decoder@1.0.2:
+    resolution: {integrity: sha512-Cqkx+E+nfT84AtvKgSbBL0n+2k/diyXJASvoCLyowZ3NC8s6sgTsE5h0qzUgZkCohWawBD0qFL7xF6rcHZSfMw==}
 
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
@@ -827,6 +833,10 @@ snapshots:
   iconv-lite@0.7.2:
     dependencies:
       safer-buffer: 2.1.2
+
+  implode-decoder@1.0.2:
+    dependencies:
+      inherits: 2.0.4
 
   inherits@2.0.4: {}
 

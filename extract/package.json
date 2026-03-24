@@ -12,6 +12,7 @@
   "packageManager": "pnpm@10.23.0",
   "dependencies": {
     "express": "^5.2.1",
+    "implode-decoder": "^1.0.2",
     "pngjs": "^7.0.0",
     "sharp": "^0.34.5",
     "ts-node": "^10.9.2"
